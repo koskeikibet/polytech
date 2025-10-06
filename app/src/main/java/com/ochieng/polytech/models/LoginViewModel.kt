@@ -93,3 +93,70 @@ class LoginViewModel : ViewModel() {
         _uiState.value = LoginUiState.Idle
     }
 }
+//package com.ochieng.polytech.models
+//
+//import androidx.lifecycle.ViewModel
+//import androidx.lifecycle.viewModelScope
+//import com.ochieng.polytech.service.PreferenceManager
+//import kotlinx.coroutines.flow.MutableStateFlow
+//import kotlinx.coroutines.flow.StateFlow
+//import kotlinx.coroutines.launch
+//
+//sealed class LoginUiState {
+//    object Idle : LoginUiState()
+//    object Loading : LoginUiState()
+//    data class Success(val firstLogin: Int) : LoginUiState()
+//    data class Error(val message: String) : LoginUiState()
+//}
+//
+//class LoginViewModel : ViewModel() {
+//    private val _uiState = MutableStateFlow<LoginUiState>(LoginUiState.Idle)
+//    val uiState: StateFlow<LoginUiState> = _uiState
+//
+//    private val _storedPhoneNumber = MutableStateFlow<String?>(null)
+//    val storedPhoneNumber: StateFlow<String?> = _storedPhoneNumber
+//
+//    fun login(phoneNumber: String, pin: String) {
+//        if (phoneNumber.isBlank() || pin.isBlank()) {
+//            _uiState.value = LoginUiState.Error("Please input valid credentials.")
+//            return
+//        }
+//
+//        _uiState.value = LoginUiState.Loading
+//
+//        viewModelScope.launch {
+//            try {
+//                // ✅ Hardcoded login credentials
+//                val hardcodedPhone = "0712345678"
+//                val hardcodedPin = "1234"
+//
+//                if (phoneNumber == hardcodedPhone && pin == hardcodedPin) {
+//                    val formattedNumber = if (phoneNumber.startsWith("254")) {
+//                        "0" + phoneNumber.substring(3)
+//                    } else {
+//                        phoneNumber
+//                    }
+//
+//                    _storedPhoneNumber.value = formattedNumber
+//
+//                    // ✅ Hardcoded user data
+//                    PreferenceManager.savePhoneNumber(formattedNumber)
+//                    PreferenceManager.saveUserName("Test User")
+//                    PreferenceManager.saveJwtToken("hardcoded-jwt-token-123")
+//
+//                    // First login = 0 (false) or 1 (true), you choose
+//                    _uiState.value = LoginUiState.Success(firstLogin = 0)
+//                } else {
+//                    _uiState.value = LoginUiState.Error("Incorrect phone number or PIN. Please try again.")
+//                }
+//            } catch (e: Exception) {
+//                _uiState.value = LoginUiState.Error("Unexpected error: ${e.message}")
+//            }
+//        }
+//    }
+//
+//    fun resetState() {
+//        _uiState.value = LoginUiState.Idle
+//    }
+//}
+//

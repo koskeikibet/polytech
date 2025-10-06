@@ -34,7 +34,7 @@ class LoansGuaranteedViewModel : ViewModel() {
     }
 
     private val api = Retrofit.Builder()
-        .baseUrl("http://197.232.170.121:8600/")
+        .baseUrl("http://192.168.1.253:8601/")
         .client(OkHttpClient.Builder().addInterceptor(authInterceptor).build())
         .addConverterFactory(GsonConverterFactory.create())
         .build()

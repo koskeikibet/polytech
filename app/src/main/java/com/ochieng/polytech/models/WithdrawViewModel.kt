@@ -34,7 +34,7 @@ class WithdrawViewModel : ViewModel() {
                 val token = PreferenceManager.getJwtToken()
 
                 val requestBuilder = Request.Builder()
-                    .url("http://197.232.170.121:8600/middleware/Withdrawals")
+                    .url("http://192.168.1.253:8600/middleware/Withdrawals")
                     .post(requestBody)
                     .addHeader("Content-Type", "application/json")
 

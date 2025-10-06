@@ -21,7 +21,7 @@ object MemberProfileClient {
         .build()
 
     private val retrofit = Retrofit.Builder()
-        .baseUrl("http://197.232.170.121:8600/")
+        .baseUrl("http://192.168.1.253:8601/")
         .client(client)
         .addConverterFactory(GsonConverterFactory.create())
         .build()

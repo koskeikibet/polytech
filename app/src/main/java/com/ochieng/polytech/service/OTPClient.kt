@@ -8,7 +8,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object OTPClient {
-    private const val BASE_URL = "http://197.232.170.121:8599/"
+    private const val BASE_URL = "http://192.168.1.253:8600/"
 
     private val authInterceptor = Interceptor { chain ->
         val token = PreferenceManager.getJwtToken()
